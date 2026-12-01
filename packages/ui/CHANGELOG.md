@@ -1,5 +1,11 @@
 # @repo/ui
 
+## 0.3.1
+
+### Patch Changes
+
+- 615271d: Trim source comments to the ones that carry context; no behavior change
+
 ## 0.3.0
 
 ### Minor Changes
