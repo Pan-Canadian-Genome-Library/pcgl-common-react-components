@@ -3,7 +3,13 @@
 `@repo/announcements` reads these issues. It finds the `### <label>` headings GitHub writes into the
 issue body, so keep the labels below in sync with `fields` in packages/announcements/src/parse-issue.ts.
 
+> [!NOTE]
 > The issue template is in `/.github/ISSUE_TEMPLATE/banner.yml`
+>
+
+Field labels are from `.github/ISSUE_TEMPLATE/banner.yml`. 
+GitHub writes each issue form field into the issue body as a `### <label>` heading,
+so a label change in the form must be made in `packages/announcements/src/parse-issue.ts` too.
 
 ## AnnouncementBanner
 

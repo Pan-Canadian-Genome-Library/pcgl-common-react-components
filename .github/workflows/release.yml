@@ -42,30 +42,25 @@ jobs:
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build UI Package
-        run: pnpm turbo run build --filter=@repo/ui
+      - name: Build Packages
+        run: pnpm turbo run build --filter=@repo/ui --filter=@repo/announcements
 
-      - name: Generate UI Tarball Package
-        id: pack-ui
-        working-directory: packages/ui
+      - name: Pack Packages
         run: |
-          TARBALL_NAME=$(npm pack)
-          echo "tarball_name=$TARBALL_NAME" >> "$GITHUB_OUTPUT"
-          echo "tarball_path=packages/ui/$TARBALL_NAME" >> "$GITHUB_OUTPUT"
+          mkdir -p tarballs
+          for pkg in packages/ui packages/announcements; do
+            pnpm -C "$pkg" pack --silent --pack-destination "$GITHUB_WORKSPACE/tarballs"
+          done
+          ls -l tarballs
 
-      # Steps guarded with `!env.ACT` touch GitHub (artifacts, PRs, tags, releases)
-      # and are skipped when testing locally with act.
-      - name: Upload UI Package Tarball Artifact
+      - name: Upload Package Tarballs Artifact
         if: ${{ !env.ACT }}
         uses: actions/upload-artifact@v7
         with:
-          name: ${{ steps.pack-ui.outputs.tarball_name }}
-          path: ${{ steps.pack-ui.outputs.tarball_path }}
+          name: package-tarballs
+          path: tarballs/*.tgz
           retention-days: 30
 
-      # While changesets are pending, opens or updates the "Version Packages" PR.
-      # Once it is merged, tags @repo/ui@<version> and creates a GitHub Release with
-      # the CHANGELOG notes. @repo is an unclaimable npm scope, so nothing goes to npm.
       - name: Create Release Pull Request or Tag Release
         id: changesets
         if: ${{ !env.ACT }}
@@ -74,15 +69,18 @@ jobs:
           github-token: ${{ secrets.RELEASE_PR }}
           publish-script: pnpm changeset git-tag
 
-      - name: Attach Tarball to GitHub Release
+      - name: Attach Tarballs to GitHub Releases
         if: ${{ !env.ACT && steps.changesets.outputs.published == 'true' }}
         env:
           GITHUB_TOKEN: ${{ secrets.RELEASE_PR }}
           PUBLISHED_PACKAGES: ${{ steps.changesets.outputs.published-packages }}
-          TARBALL_PATH: ${{ steps.pack-ui.outputs.tarball_path }}
         run: |
           echo "$PUBLISHED_PACKAGES" \
-            | jq -r '.[] | select(.name == "@repo/ui") | "\(.name)@\(.version)"' \
-            | while read -r tag; do
-                gh release upload "$tag" "$TARBALL_PATH" --clobber
+            | jq -r '.[] | "\(.name)@\(.version) \(.name | ltrimstr("@") | gsub("/"; "-"))-\(.version).tgz"' \
+            | while read -r tag tarball; do
+                if [ -f "tarballs/$tarball" ]; then
+                  gh release upload "$tag" "tarballs/$tarball" --clobber
+                else
+                  echo "::warning::No tarball tarballs/$tarball for $tag"
+                fi
               done

@@ -112,11 +112,13 @@ act push -W .github/workflows/deploy-storybook.yml    # build Storybook
 
 ## Releasing
 
-`@repo/ui` is released as a tarball attached to a GitHub Release. It isn't published to npm, because `@repo` is an [unclaimable npm scope](https://turborepo.dev/docs/crafting-your-repository/structuring-a-repository).
+`@repo/ui` and `@repo/announcements` are released as tarballs attached to GitHub Releases. They aren't published to npm, because `@repo` is an [unclaimable npm scope](https://turborepo.dev/docs/crafting-your-repository/structuring-a-repository).
 
-1. Every pull request that changes `@repo/ui` for consumers includes a changeset (`pnpm changeset`).
-2. When it merges, the Release workflow opens or updates a **Version Packages** pull request that bumps the version and updates `packages/ui/CHANGELOG.md`.
-3. When the Version Packages PR merges, the workflow tags `@repo/ui@<version>` and creates a GitHub Release with the changelog notes and the `repo-ui-<version>.tgz` tarball.
+1. Every pull request that changes a package for consumers includes a changeset (`pnpm changeset`).
+2. When it merges, the Release workflow opens or updates a **Version Packages** pull request that bumps the versions and updates each package's `CHANGELOG.md`.
+3. When the Version Packages PR merges, the workflow tags each released package as `@repo/<name>@<version>` and creates a GitHub Release with the changelog notes and the `repo-<name>-<version>.tgz` tarball.
+
+The tarballs are built with `pnpm pack`, never `npm pack`: only pnpm replaces `workspace:` ranges, such as the `@repo/ui` peer dependency of `@repo/announcements`, with real versions. Install `@repo/announcements` together with the `@repo/ui` tarball, under the name `@repo/ui`.
 
 ### Installing `@repo/ui`
 

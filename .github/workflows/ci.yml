@@ -8,7 +8,6 @@ permissions:
   contents: read
 
 concurrency:
-  # Prefixed with "ci-" so it never collides with a calling workflow's group.
   group: ci-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
@@ -20,7 +19,6 @@ jobs:
       - name: Checkout Repo
         uses: actions/checkout@v7
 
-      # Versions come from package.json (packageManager) and .nvmrc.
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
 
