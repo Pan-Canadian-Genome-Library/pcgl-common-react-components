@@ -1,8 +1,6 @@
-/** Blocks for the Typography page, rendered from the Token Source. */
 import { fontFamilies, fontWeights, textStyles, type TextStyleName } from '@repo/ui/tokens';
 import { Block, Cell, Code, Row, Table } from './ui';
 
-/** antd's token names and the Tailwind utilities for each text style. */
 const names: Record<TextStyleName, { antd: string; utility: string; size: string }> = {
   heading1: {
     antd: 'fontSizeHeading1 / lineHeightHeading1',
@@ -35,10 +33,6 @@ const names: Record<TextStyleName, { antd: string; utility: string; size: string
 
 const styleNames = Object.keys(textStyles) as TextStyleName[];
 
-/**
- * Each text style, drawn with its Tailwind text-style utility from the Research stylesheet that
- * Storybook loads, next to the Token Source values it is generated from.
- */
 export const TypeScale = () => (
   <Block>
     {styleNames.map((name) => {

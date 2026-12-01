@@ -8,7 +8,6 @@ import { tailwindTokenOutput } from '../generators/tailwind';
 
 const cssDir = join(dirname(fileURLToPath(import.meta.url)), '../css');
 
-/** Compiles `css` as if it were a Portal stylesheet in `src/tokens/css/`, using only `candidates`. */
 const compile = async (css: string, candidates: string[]): Promise<string> => {
   const from = join(cssDir, '__portal__.css');
   const source = `${css}\n@source inline(${JSON.stringify(candidates.join(' '))});`;
@@ -16,7 +15,6 @@ const compile = async (css: string, candidates: string[]): Promise<string> => {
   return result.css;
 };
 
-/** The declarations of the rule whose selector is exactly `selector`. */
 const rule = (css: string, selector: string): Record<string, string> => {
   const declarations: Record<string, string> = {};
   postcss.parse(css).walkRules((node) => {
@@ -28,7 +26,6 @@ const rule = (css: string, selector: string): Record<string, string> => {
   return declarations;
 };
 
-/** The `@media` condition that wraps (or is nested in) the rule whose selector is `selector`. */
 const mediaQuery = (css: string, selector: string): string | undefined => {
   let params: string | undefined;
   postcss.parse(css).walkRules((node) => {

@@ -32,7 +32,7 @@ const readCache = (key: string): { data: Announcement | null } | undefined => {
     const { at, data } = JSON.parse(raw) as { at: number; data: Announcement | null };
     return Date.now() - at < cacheTtlMs ? { data } : undefined;
   } catch {
-    return undefined; // storage unavailable or corrupt: fetch instead
+    return undefined;
   }
 };
 
@@ -44,9 +44,6 @@ const writeCache = (key: string, data: Announcement | null) => {
   }
 };
 
-/**
- * The newest open announcement issue that a trusted author wrote and that parses, or null when there is none.
- */
 export const fetchLatestAnnouncement = async (
   source: AnnouncementSource,
   signal?: AbortSignal,

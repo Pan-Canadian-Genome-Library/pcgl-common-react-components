@@ -1,6 +1,5 @@
 import type { GithubIssue } from '../parse-issue';
 
-/** An issue body as GitHub writes it from the announcement issue form. */
 export const formBody = [
   '### Announcement type',
   '',

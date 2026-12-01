@@ -15,16 +15,12 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
 
-      # Versions come from package.json (packageManager) and .nvmrc.
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
 
@@ -37,17 +33,22 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # build-storybook depends on ^build, so turbo builds @repo/ui first.
       - name: Build Storybook
         run: pnpm turbo run build-storybook --filter=docs
 
-      # Skipped when testing locally with act; these publish to GitHub Pages.
       - name: Upload Pages artifact
         if: ${{ !env.ACT }}
         uses: actions/upload-pages-artifact@v5
         with:
           path: 'apps/docs/storybook-static'
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - id: deploy
         name: Deploy to GitHub Pages
         if: ${{ !env.ACT }}

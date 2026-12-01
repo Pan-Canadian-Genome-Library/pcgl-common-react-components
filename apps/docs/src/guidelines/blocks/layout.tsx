@@ -1,10 +1,8 @@
-/** Blocks for the Layout, Radius and Shadows pages, rendered from the Token Source. */
 import { breakpoints, radius, shadows, spacing } from '@repo/ui/tokens';
 import { Block, Cell, Code, Row, Table } from './ui';
 
 const upper = (word: string) => word.toUpperCase();
 
-/** Token Source spacing key -> antd's size token. */
 const antdSize = (key: keyof typeof spacing): string =>
   key === 'base' ? 'size' : key === 'unit' ? 'sizeUnit' : `size${upper(key)}`;
 
@@ -36,7 +34,6 @@ export const SpacingScale = () => (
   </Block>
 );
 
-/** Tailwind's variant name for each antd breakpoint (antd's `xxl` is Tailwind's `2xl`). */
 const tailwindBreakpoint: Record<keyof typeof breakpoints, string> = {
   sm: 'sm',
   md: 'md',

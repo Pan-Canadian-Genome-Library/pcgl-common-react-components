@@ -24,7 +24,6 @@ export const AnnouncementBanner = ({
       .then(setAnnouncement)
       .catch((error: unknown) => {
         if (controller.signal.aborted) return;
-        // A banner must never break the host page.
         console.warn('[announcements]', error instanceof Error ? error.message : error);
         setAnnouncement(null);
       });

@@ -1,9 +1,3 @@
-/**
- * Checks what the build published for the tokens, so a broken publish step fails the build:
- *   - every stylesheet in src/tokens/css/ is in dist/tokens/, byte for byte;
- *   - the public entry points @repo/ui/tokens and @repo/ui/tokens/antd have their JS and types;
- *   - nothing built from src/tokens/generators/ reached dist/, since those run at build time only.
- */
 import { readdir, readFile } from 'node:fs/promises';
 import { basename, dirname, extname, join, relative } from 'node:path';
 import process from 'node:process';

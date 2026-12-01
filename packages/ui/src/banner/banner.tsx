@@ -23,7 +23,6 @@ export interface BannerProps extends Omit<ComponentPropsWithRef<'div'>, 'role' |
   announcement: Announcement;
   locale: string;
   translator: BannerTranslator;
-  // TODO: Do we need to remember? Do we need to store something in local/session-storage.
   onClose?: () => void;
 }
 

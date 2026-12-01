@@ -1,6 +1,5 @@
 import { brandPalette } from './brand-palette';
 
-/** This is not the actual Ant theme interface. */
 export interface Theme {
   name: string;
   colorPrimary: string;
@@ -44,7 +43,6 @@ export const sharedColors = {
   colorPrimaryBg: brandPalette.coolGray.tints[4],
   colorPrimaryBgHover: brandPalette.coolGray.tints[3],
 
-  /* Status colours. */
   colorSuccess: '#52c41a',
   colorSuccessHover: '#95de64',
   colorSuccessActive: '#389e0d',
@@ -66,7 +64,6 @@ export const sharedColors = {
   colorErrorBg: '#fff1f0',
   colorErrorBorder: '#ffccc7',
 
-  /* Text. */
   colorText: 'rgba(0, 0, 0, 0.88)',
   colorTextSecondary: 'rgba(0, 0, 0, 0.65)',
 
@@ -76,11 +73,9 @@ export const sharedColors = {
   /* 1.83:1 on white: a placeholder must never be the only label or instruction. */
   colorTextPlaceholder: 'rgba(0, 0, 0, 0.25)',
 
-  /* Borders. */
   colorBorder: '#d9d9d9',
   colorBorderSecondary: '#f0f0f0',
 
-  /* Surfaces. */
   colorBgContainer: '#ffffff',
   colorBgLayout: '#f5f5f5',
   colorBgElevated: '#ffffff',
