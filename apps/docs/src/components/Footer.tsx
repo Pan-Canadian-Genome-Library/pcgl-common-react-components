@@ -1,6 +1,6 @@
 import { FooterContainer, LinkItem } from '@repo/ui/footer';
 
-// Given that we don't have some of the data in the moment we define a temporary data
+// Placeholder until the real footer content is available.
 const footerItems = [
   {
     title: 'about',

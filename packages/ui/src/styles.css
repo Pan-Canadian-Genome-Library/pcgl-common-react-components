@@ -1,4 +1,3 @@
-/* Whole-library stylesheet: published as @repo/ui/styles.css. */
 @import 'tailwindcss/theme.css' prefix(pcgl);
 @import './tokens/css/theme.css';
 @import 'tailwindcss/utilities.css' source(none);

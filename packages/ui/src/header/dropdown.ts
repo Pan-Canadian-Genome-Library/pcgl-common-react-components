@@ -1,4 +1,3 @@
-/** An antd Dropdown menu item styles */
 export const dropdownSurface = [
   'pcgl:absolute pcgl:top-full pcgl:z-[1050] pcgl:mt-1 pcgl:rounded-lg pcgl:p-1',
   'pcgl:bg-[color:var(--pcgl-header-dropdown-bg,#fff)] pcgl:text-[color:var(--pcgl-header-text,rgba(0,0,0,0.88))]',

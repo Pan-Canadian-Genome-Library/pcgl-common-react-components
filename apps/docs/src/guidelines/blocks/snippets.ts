@@ -1,10 +1,8 @@
-/** Setup snippets for the Guidelines pages, built from the Token Source so they can't drift. */
 import { fontFamilies, fontWeights, themes, type ThemeName } from '@repo/ui/tokens';
 import { antdThemes } from '@repo/ui/tokens/antd';
 
 export const themeNames = Object.keys(themes) as ThemeName[];
 
-/** The fonts a Portal loads: Jost for headings (600), Work Sans for body (400) and strong text (600). */
 export const googleFontsLink = `<link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link

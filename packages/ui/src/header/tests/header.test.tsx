@@ -53,7 +53,6 @@ describe('@repo/ui/header', () => {
       />,
     );
 
-  /** The panel duplicates nav and actions for mobile; desktop assertions use the bar only. */
   const bar = (container: HTMLElement) => container.querySelector<HTMLElement>('.pcgl-header-bar')!;
   const panel = (container: HTMLElement) =>
     container.querySelector<HTMLElement>('.pcgl-header-panel')!;

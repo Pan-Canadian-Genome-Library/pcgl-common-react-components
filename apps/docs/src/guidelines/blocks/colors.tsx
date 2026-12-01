@@ -22,7 +22,6 @@ import { Block, Cell, Code, NotDefined, PairingTable, Row, Table, type Pairing }
 const white = sharedColors.colorBgContainer;
 const themeNames = Object.keys(themes) as ThemeName[];
 
-/** `colorPrimaryBgHover` -> `primary-bg-hover`: the Tailwind colour name of an antd Role Token. */
 const tailwindName = (antdName: string): string =>
   antdName
     .replace(/^color/, '')
@@ -31,16 +30,12 @@ const tailwindName = (antdName: string): string =>
 
 const kebab = (name: string): string => name.replace(/[A-Z]/g, (l) => `-${l.toLowerCase()}`);
 
-/* ------------------------------------------------------------------ Swatches */
-
 interface Swatch {
   name: string;
   value: string;
-  /** Extra label/value lines under Contrast, HEX and HSL. */
   details?: [string, ReactNode][];
 }
 
-/** One colour as a filled card: its name on top, its values at the bottom in a legible ink. */
 const SwatchCard = ({ name, value, details = [] }: Swatch) => {
   const ink =
     contrastRatio(white, value) >= contrastRatio(sharedColors.colorText, value)
@@ -82,9 +77,6 @@ const SwatchGroup = ({ title, swatches }: { title?: ReactNode; swatches: Swatch[
   </div>
 );
 
-/* ------------------------------------------------------------------ Brand Palette */
-
-/** Where a Brand Palette tint is reused as a Role Token. */
 const brandRoles: Record<string, string> = {
   'cool-gray-tint-4': 'colorPrimaryBgHover',
   'cool-gray-tint-5': 'colorPrimaryBg',
@@ -122,8 +114,6 @@ export const BrandPalette = () => (
   </Block>
 );
 
-/* ------------------------------------------------------------------ Role Tokens */
-
 const roleGroups: { title: string; names: SharedColorName[] }[] = [
   {
     title: 'Text',
@@ -150,7 +140,6 @@ const roleGroups: { title: string; names: SharedColorName[] }[] = [
   },
 ];
 
-/** The shared neutral Role Tokens. Status and Theme tokens are in their own blocks. */
 export const RoleTokens = () => (
   <Block>
     {roleGroups.map(({ title, names }) => (
@@ -190,8 +179,6 @@ export const NeutralPairings = () => {
   );
 };
 
-/* ------------------------------------------------------------------ Variants */
-
 const variantSuffixes = ['', 'Hover', 'Active', 'Bg', 'Border'] as const;
 const capitalize = (word: string) => word.charAt(0).toUpperCase() + word.slice(1);
 
@@ -209,7 +196,6 @@ const VariantStrip = ({ title, entries }: { title?: ReactNode; entries: [string,
 const statusToken = (status: Status, suffix: string) =>
   `color${capitalize(status)}${suffix}` as SharedColorName;
 
-/** The shades of each status: base, hover, active, background and border. */
 export const StatusVariants = () => (
   <Block>
     {statuses.map((status) => (
@@ -266,8 +252,6 @@ export const StatusPairings = () => {
   );
 };
 
-/* ------------------------------------------------------------------ Themes */
-
 const themeKeys: (keyof Theme)[] = [
   'colorPrimary',
   'colorPrimaryHover',
@@ -303,7 +287,6 @@ const footerItems = [{ title: 'about', items: [{ label: 'pcglWebsite', href: 'pc
 
 const translate = (messages: Record<string, string>) => (key: string) => messages[key] ?? key;
 
-/** One Theme: its values, and the header and footer drawn in its primary colour via `brand`. */
 export const ThemePreview = ({ name }: { name: ThemeName }) => {
   const theme = themes[name];
   return (
@@ -368,8 +351,6 @@ export const ThemePreview = ({ name }: { name: ThemeName }) => {
   );
 };
 
-/* ------------------------------------------------------------------ Focus ring */
-
 interface Surface {
   label: ReactNode;
   color: (theme: Theme) => string;
@@ -398,10 +379,6 @@ const FocusSample = ({ surface, ring }: { surface: string; ring: string }) => (
   </span>
 );
 
-/**
- * Which focus-ring colour to use on each surface: the Theme's primary where it reaches 3:1,
- * otherwise white. Black is not a step.
- */
 export const FocusRingSurfaces = () => (
   <Block>
     <Table head={['Surface', ...themeNames.map((name) => `${themes[name].name} Theme`)]}>
@@ -433,9 +410,6 @@ export const FocusRingSurfaces = () => (
   </Block>
 );
 
-/* ------------------------------------------------------------------ Errata */
-
-/** [PDF page, colour, PDF hex, PDF RGB, note, the Token Source value]. */
 const errata: [string, string, string, string, string, string][] = [
   [
     '11',
@@ -495,7 +469,6 @@ const errata: [string, string, string, string, string, string][] = [
   ],
 ];
 
-/** Places where the Brand Guidelines PDF (v2.0) contradicts itself. The hex value wins. */
 export const Errata = () => (
   <Block>
     <Table head={['PDF page', 'Colour', 'PDF hex', 'PDF RGB', 'Note', 'Value used']}>
@@ -515,14 +488,12 @@ export const Errata = () => (
   </Block>
 );
 
-/** The transparent text Role Tokens, grouped by value; each group shares one rgba. */
 const transparentText: SharedColorName[][] = [
   ['colorTextSecondary'],
   ['colorTextTertiary'],
   ['colorTextQuaternary', 'colorTextDisabled', 'colorTextPlaceholder'],
 ];
 
-/** Each transparent text token as rgba, as hex with an alpha channel, and as the solid hex it renders as on white. */
 export const TransparentTextOnWhite = () => (
   <ColorPalette>
     {transparentText.map((names) => {

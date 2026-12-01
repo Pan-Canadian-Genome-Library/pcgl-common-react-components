@@ -1,10 +1,6 @@
 const PASCAL_CASE = /^[A-Z][A-Za-z0-9]*$/;
 
-/**
- * Requires top-level functions that render JSX to be named in PascalCase.
- *
- * @type {import("eslint").Rule.RuleModule}
- * */
+/** @type {import("eslint").Rule.RuleModule} */
 export const componentName = {
   meta: {
     type: 'suggestion',

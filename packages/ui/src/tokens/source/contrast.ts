@@ -1,5 +1,3 @@
-// Auto generated code for get the WCAG contrast ratio.
-
 interface Rgba {
   r: number;
   g: number;

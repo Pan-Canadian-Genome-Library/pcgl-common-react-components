@@ -3,6 +3,5 @@ export const sharedConfig = {
     globals: true,
     environment: 'jsdom',
     setupFiles: ['@repo/vitest-config/setup'],
-    // Other shared configuration
   },
 };

@@ -1,14 +1,4 @@
-/**
- * antd focus stylesheets: one per Theme, generated from the Token Source.
- *
- * Published as `@repo/ui/tokens/antd-focus-<theme>.css`. An antd Portal imports its Theme's file
- * next to the antd Token Output, so every `:focus-visible` outline uses the Theme's primary colour
- * and the system's offset whatever antd's own focus colour and offset are. The width comes from
- * `lineWidthFocus` in the antd Token Output.
- *
- * antd components that still differ (for example ones that draw focus with a box-shadow) are
- * corrected by hand in the Portal, not here. Regenerate with `pnpm --filter @repo/ui tokens`.
- */
+/** Each antd Portal imports its Theme's file beside the antd Token Output; focus drawn with box-shadow is fixed in the Portal. */
 import { focusRing, themes, type ThemeName } from '../source/colors';
 
 const header =
@@ -24,7 +14,6 @@ const stylesheet = (themeName: ThemeName): string =>
 }
 `;
 
-/** Every antd focus stylesheet, keyed by its file name in `src/tokens/css/`. */
 export const antdFocusOutput = (): Record<string, string> => {
   const files: Record<string, string> = {};
   (Object.keys(themes) as ThemeName[]).forEach((themeName) => {

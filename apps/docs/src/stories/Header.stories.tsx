@@ -21,7 +21,6 @@ const messages: Record<string, string> = {
 };
 const translator = (key: string) => messages[key] ?? key;
 
-/** app's resources */
 const Logo = () => (
   <span style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 28, lineHeight: 1 }}>
     PCGL

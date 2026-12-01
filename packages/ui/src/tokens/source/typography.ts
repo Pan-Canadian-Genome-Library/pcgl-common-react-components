@@ -1,4 +1,3 @@
-/** antd's system font stack, used when a Portal's fonts fail to load. */
 const systemFontStack =
   "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'";
 
@@ -9,10 +8,6 @@ export const fontFamilies = {
 
 export type FontFamilyName = keyof typeof fontFamilies;
 
-/**
- * Body and small text. 400
- * heading, and strong text. 600
- */
 export const fontWeights = {
   regular: 400,
   strong: 600,
