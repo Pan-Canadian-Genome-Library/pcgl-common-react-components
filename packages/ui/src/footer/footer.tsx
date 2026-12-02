@@ -55,14 +55,18 @@ export const FooterContainer = ({
           <p>
             <b>{translator('footer.meta.fundingTitle')}</b>
           </p>
-          <img
-            className="meta-logo"
-            src={fundersLogo}
-            role="presentation"
-            alt=""
-            width={423}
-            height={95}
-          />
+          <LinkItem
+            className="focus-ring link-item meta-logo-link"
+            href={translator('footer.meta.cihrUrl')}
+          >
+            <img
+              className="meta-logo"
+              src={fundersLogo}
+              alt={translator('footer.meta.cihrLogoText')}
+              width={423}
+              height={95}
+            />
+          </LinkItem>
           <p>{translator('footer.meta.cihrSupport')}</p>
         </div>
       </div>

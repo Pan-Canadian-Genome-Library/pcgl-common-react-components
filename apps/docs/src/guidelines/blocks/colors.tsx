@@ -276,6 +276,7 @@ const footerMessages: Record<string, string> = {
   'footer.meta.fundingTitle': 'Acknowledgement of funding',
   'footer.meta.logoText': 'Pan-Canadian Genome Library logo',
   'footer.meta.cihrLogoText': 'Canadian Institutes of Health Research logo',
+  'footer.meta.cihrUrl': 'https://cihr-irsc.gc.ca/e/193.html',
   'footer.meta.cihrSupport':
     'PCGL is supported by the Canadian Institutes of Health Research (CIHR).',
   'footer.section.about': 'About PCGL',

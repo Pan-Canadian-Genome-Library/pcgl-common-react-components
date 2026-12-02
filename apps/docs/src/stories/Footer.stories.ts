@@ -37,6 +37,7 @@ export const PCGLResearchPortal: Story = {
             fundingTitle: 'Acknowledgement of funding',
             logoText: 'Pan-Canadian Genome Library logo',
             cihrLogoText: 'Canadian Institutes of Health Research logo',
+            cihrUrl: 'https://cihr-irsc.gc.ca/e/193.html',
             cihrSupport: 'PCGL is supported by the Canadian Institutes of Health Research (CIHR).',
           },
           section: {

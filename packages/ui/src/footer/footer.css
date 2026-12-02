@@ -59,6 +59,7 @@
 
     &[href^='http'][href*='sd4h']::after,
     &[href^='http'][href*='genomelibrary']::after,
+    &[href^='http'][href*='pan-canadian-genome-library.github.io']::after,
     &[href^='http']:has(> img)::after {
       content: none;
     }
@@ -108,6 +109,17 @@
     align-items: start;
     display: grid;
     gap: 8px;
+  }
+
+  .meta-logo-link {
+    display: block;
+    justify-self: start;
+    width: 100%;
+    max-width: 240px;
+
+    img {
+      display: block;
+    }
   }
 
   .links-section {
