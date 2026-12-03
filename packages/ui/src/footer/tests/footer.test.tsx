@@ -14,7 +14,7 @@ describe('FooterContainer', () => {
       'footer.href.researchPlatform': '/rportal',
       'footer.meta.fundingTitle': 'Supported By',
       'footer.meta.cihrSupport': 'Funded by CIHR',
-      'footer.meta.cihrLogoText': 'CIHR logo',
+      'footer.meta.cihrLogoText': 'Canadian Institutes of Health Research',
       'footer.meta.cihrUrl': 'https://cihr-irsc.gc.ca/e/193.html',
     };
     return translations[key] ?? key;
@@ -49,10 +49,12 @@ describe('FooterContainer', () => {
   it('links the CIHR logo and gives it alt text', () => {
     render(<FooterContainer translator={mockTranslator} footerItems={[]} />);
 
-    const link = screen.getByRole('link', { name: 'CIHR logo' });
+    const link = screen.getByRole('link', { name: 'Canadian Institutes of Health Research' });
     expect(link).toHaveAttribute('href', 'https://cihr-irsc.gc.ca/e/193.html');
     expect(link).toHaveAttribute('target', '_blank');
-    expect(screen.getByRole('img', { name: 'CIHR logo' })).not.toHaveAttribute('role');
+    expect(
+      screen.getByRole('img', { name: 'Canadian Institutes of Health Research' }),
+    ).not.toHaveAttribute('role');
   });
 
   it('renders ContextualBand and PortalBand in the proper slots', () => {

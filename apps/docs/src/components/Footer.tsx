@@ -35,7 +35,7 @@ const t = (s: string) => {
       meta: {
         fundingTitle: 'Acknowledgement of funding',
         logoText: 'Pan-Canadian Genome Library logo',
-        cihrLogoText: 'Canadian Institutes of Health Research logo',
+        cihrLogoText: 'Canadian Institutes of Health Research',
         cihrUrl: 'https://cihr-irsc.gc.ca/e/193.html',
         cihrSupport: 'PCGL is supported by the Canadian Institutes of Health Research (CIHR).',
       },
