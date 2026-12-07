@@ -15,6 +15,8 @@ import {
 } from '@repo/ui/tokens';
 import { FooterContainer } from '@repo/ui/footer';
 import { Header, HeaderButton, HeaderNavLink } from '@repo/ui/header';
+import { pcgl } from '@repo/ui/translations';
+import { createTranslator } from '@repo/translator';
 import '@repo/ui/header/styles.css';
 import { toHex, toHexOnWhite, toHsl } from './color-format';
 import { Block, Cell, Code, NotDefined, PairingTable, Row, Table, type Pairing } from './ui';
@@ -263,15 +265,6 @@ const themeKeys: (keyof Theme)[] = [
   'colorLinkActive',
 ];
 
-const headerMessages: Record<string, string> = {
-  'header.skipLinks.main': 'Skip to main content',
-  'header.skipLinks.footer': 'Skip to footer',
-  'header.home': 'PCGL home',
-  'header.nav': 'Main',
-  'header.menu.open': 'Open menu',
-  'header.menu.close': 'Close menu',
-};
-
 const footerMessages: Record<string, string> = {
   'footer.meta.fundingTitle': 'Acknowledgement of funding',
   'footer.meta.logoText': 'Pan-Canadian Genome Library logo',
@@ -326,7 +319,7 @@ export const ThemePreview = ({ name }: { name: ThemeName }) => {
       <div className="overflow-hidden rounded-lg border border-border">
         <Header
           brand={theme.colorPrimary}
-          translator={translate(headerMessages)}
+          translator={createTranslator(pcgl.en)}
           logo={<span className="text-2xl font-semibold">PCGL {theme.name}</span>}
           nav={
             <>

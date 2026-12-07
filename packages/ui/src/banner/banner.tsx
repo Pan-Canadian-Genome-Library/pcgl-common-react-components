@@ -97,7 +97,6 @@ export const Banner = ({
         )}
       />
       <strong className="pcgl:col-start-3 pcgl:row-start-2 pcgl:self-center pcgl:font-semibold">
-        <span>{translator(`banner.type.${type}`)}: </span>
         {text.title}
       </strong>
       <p className="pcgl:col-start-3 pcgl:row-start-3 pcgl:text-sm">{text.description}</p>

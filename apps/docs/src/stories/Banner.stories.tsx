@@ -2,20 +2,11 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Banner, defaultAnnouncements, type BannerProps } from '@repo/ui/banner';
 import { Header } from '@repo/ui/header';
 import '@repo/ui/banner/styles.css';
+import { pcgl } from '@repo/ui/translations';
+import { createTranslator } from '@repo/translator';
 import '@repo/ui/header/styles.css';
 
-const messages: Record<string, string> = {
-  'banner.close': 'Close announcement',
-  'banner.type.success': 'Success',
-  'banner.type.info': 'Information',
-  'banner.type.warning': 'Warning',
-  'banner.type.error': 'Error',
-  'header.skipLinks.main': 'Skip to main content',
-  'header.skipLinks.footer': 'Skip to footer',
-  'header.home': 'PCGL Research Portal home',
-  'header.nav': 'Main',
-};
-const translator = (key: string) => messages[key] ?? key;
+const translator = createTranslator(pcgl.en);
 
 const meta = {
   title: 'PCGL/Banner',

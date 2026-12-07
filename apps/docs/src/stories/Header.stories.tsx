@@ -8,18 +8,11 @@ import {
   HeaderUserMenuItem,
   type HeaderProps,
 } from '@repo/ui/header';
+import { pcgl } from '@repo/ui/translations';
+import { createTranslator } from '@repo/translator';
 import '@repo/ui/header/styles.css';
 
-const messages: Record<string, string> = {
-  'header.skipLinks.main': 'Skip to main content',
-  'header.skipLinks.footer': 'Skip to footer',
-  'header.home': 'PCGL Research Portal home',
-  'header.nav': 'Main',
-  'header.menu.open': 'Open menu',
-  'header.menu.close': 'Close menu',
-  'header.userMenu.label': 'Account menu',
-};
-const translator = (key: string) => messages[key] ?? key;
+const translator = createTranslator(pcgl.en);
 
 const Logo = () => (
   <span style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 28, lineHeight: 1 }}>

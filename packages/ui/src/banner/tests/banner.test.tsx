@@ -2,16 +2,11 @@ import '@testing-library/jest-dom/vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { axe } from 'jest-axe';
 import { describe, expect, it, vi } from 'vitest';
+import { createTranslator } from '@repo/translator';
 import { Banner, type Announcement } from '..';
+import { pcgl } from '../../translations';
 
-const messages: Record<string, string> = {
-  'banner.close': 'Close announcement',
-  'banner.type.success': 'Success',
-  'banner.type.info': 'Information',
-  'banner.type.warning': 'Warning',
-  'banner.type.error': 'Error',
-};
-const translator = (key: string) => messages[key] ?? key;
+const translator = createTranslator(pcgl.en);
 
 const maintenance: Announcement = {
   id: 'test-maintenance',
@@ -27,11 +22,12 @@ const maintenance: Announcement = {
 };
 
 describe('@repo/ui/banner', () => {
-  it('shows the type label, title and description in the requested locale', () => {
+  it('shows the title and description in the requested locale', () => {
     render(<Banner announcement={maintenance} locale="fr" translator={translator} />);
 
-    expect(screen.getByText('Warning:')).toBeVisible();
-    expect(screen.getByText('Maintenance planifiée')).toBeVisible();
+    expect(screen.getByRole('alert').querySelector('strong')).toHaveTextContent(
+      /^Maintenance planifiée$/,
+    );
     expect(screen.getByText('Certains services peuvent être indisponibles.')).toBeVisible();
   });
 

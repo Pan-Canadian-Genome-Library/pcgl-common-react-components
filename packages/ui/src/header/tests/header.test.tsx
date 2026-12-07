@@ -2,6 +2,7 @@ import '@testing-library/jest-dom/vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { axe } from 'jest-axe';
 import { describe, expect, it, vi } from 'vitest';
+import { createTranslator } from '@repo/translator';
 import {
   Header,
   HeaderButton,
@@ -12,17 +13,9 @@ import {
   type HeaderLinkComponentProps,
   type HeaderProps,
 } from '..';
+import { pcgl } from '../../translations';
 
-const messages: Record<string, string> = {
-  'header.skipLinks.main': 'Skip to main content',
-  'header.skipLinks.footer': 'Skip to footer',
-  'header.home': 'PCGL Research Portal home',
-  'header.nav': 'Main',
-  'header.menu.open': 'Open menu',
-  'header.menu.close': 'Close menu',
-  'header.userMenu.label': 'Account menu',
-};
-const translator = (key: string) => messages[key] ?? key;
+const translator = createTranslator(pcgl.en);
 
 describe('@repo/ui/header', () => {
   const renderHeader = (props: Partial<HeaderProps> = {}) =>

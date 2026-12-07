@@ -1,15 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { AnnouncementBanner, type AnnouncementBannerProps } from '@repo/announcements';
+import { pcgl } from '@repo/ui/translations';
+import { createTranslator } from '@repo/translator';
 import '@repo/ui/banner/styles.css';
 
-const messages: Record<string, string> = {
-  'banner.close': 'Close announcement',
-  'banner.type.success': 'Success',
-  'banner.type.info': 'Information',
-  'banner.type.warning': 'Warning',
-  'banner.type.error': 'Error',
-};
-const translator = (key: string) => messages[key] ?? key;
+const translator = createTranslator(pcgl.en);
 
 /**
  * Live from GitHub: shows the newest open issue labelled `announcement` that an owner, member or

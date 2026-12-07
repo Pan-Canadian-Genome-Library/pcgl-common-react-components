@@ -7,7 +7,6 @@ import { makeIssue } from './fixtures';
 
 const messages: Record<string, string> = {
   'banner.close': 'Close announcement',
-  'banner.type.warning': 'Warning',
 };
 const translator = (key: string) => messages[key] ?? key;
 
@@ -28,7 +27,6 @@ describe('@repo/announcements AnnouncementBanner', () => {
     const { container } = render(<AnnouncementBanner {...props} locale="fr" />);
 
     expect(await screen.findByText('Maintenance planifiée')).toBeVisible();
-    expect(screen.getByRole('alert')).toHaveTextContent('Warning:');
     expect(await axe(container)).toHaveNoViolations();
   });
 
