@@ -11,8 +11,7 @@ function App() {
       <AnnouncementBanner
         locale="en"
         translator={(s: string) => s}
-        owner="Pan-Canadian-Genome-Library"
-        repo="pcgl-common-react-components"
+        repoUrl="https://api.github.com/repos/Pan-Canadian-Genome-Library/pcgl-common-react-components/issues"
       />
       <section id="center">
         <div className="hero">

@@ -10,7 +10,10 @@ const messages: Record<string, string> = {
 };
 const translator = (key: string) => messages[key] ?? key;
 
-const props = { owner: 'Pan-Canadian-Genome-Library', repo: 'announcements', translator };
+const props = {
+  repoUrl: 'https://api.github.com/repos/Pan-Canadian-Genome-Library/announcements/issues',
+  translator,
+};
 
 const respondWith = (body: unknown, status = 200) =>
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(JSON.stringify(body), { status })));

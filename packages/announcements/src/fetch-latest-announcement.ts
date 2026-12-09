@@ -2,27 +2,23 @@ import type { Announcement } from '@repo/ui/banner';
 import { issueToAnnouncement, type GithubIssue } from './parse-issue';
 
 export interface AnnouncementSource {
-  /** GitHub user or organization that owns the repository, e.g. `Pan-Canadian-Genome-Library`. */
-  owner: string;
-  /** Public repository whose issues hold the announcements. */
-  repo: string;
-  /** Label the issue form adds to announcement issues. */
-  label?: string;
+  /** GitHub issues API endpoint of a public repository, e.g. `https://api.github.com/repos/<owner>/<repo>/issues`. */
+  repoUrl: string;
 }
 
-export const defaultLabel = 'announcement';
+const announcementLabel = 'announcement';
 
 const cacheTtlMs = 5 * 60_000;
 
-export const latestIssuesUrl = ({ owner, repo, label = defaultLabel }: AnnouncementSource) => {
+export const latestIssuesUrl = ({ repoUrl }: AnnouncementSource) => {
   const query = new URLSearchParams({
-    labels: label,
+    labels: announcementLabel,
     state: 'open',
     sort: 'created',
     direction: 'desc',
     per_page: '1',
   });
-  return `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/issues?${query}`;
+  return `${repoUrl}?${query}`;
 };
 
 const readCache = (key: string): { data: Announcement | null } | undefined => {

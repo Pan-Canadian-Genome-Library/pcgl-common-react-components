@@ -10,17 +10,12 @@ export interface AnnouncementBannerProps
  * Shows the newest open announcement issue from a public GitHub repository as a Banner.
  * Renders nothing while loading, on error, or when no announcement is open.
  */
-export const AnnouncementBanner = ({
-  owner,
-  repo,
-  label,
-  ...bannerProps
-}: AnnouncementBannerProps) => {
+export const AnnouncementBanner = ({ repoUrl, ...bannerProps }: AnnouncementBannerProps) => {
   const [announcement, setAnnouncement] = useState<Announcement | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
-    fetchLatestAnnouncement({ owner, repo, label }, controller.signal)
+    fetchLatestAnnouncement({ repoUrl }, controller.signal)
       .then(setAnnouncement)
       .catch((error: unknown) => {
         if (controller.signal.aborted) return;
@@ -28,7 +23,7 @@ export const AnnouncementBanner = ({
         setAnnouncement(null);
       });
     return () => controller.abort();
-  }, [owner, repo, label]);
+  }, [repoUrl]);
 
   if (!announcement) return null;
   return <Banner {...bannerProps} announcement={announcement} />;
