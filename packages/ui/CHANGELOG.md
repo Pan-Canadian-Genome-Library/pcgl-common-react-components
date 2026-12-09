@@ -1,5 +1,11 @@
 # @repo/ui
 
+## 0.5.0
+
+### Minor Changes
+
+- be84ed6: Add `@repo/ui/translations`, the English and French text for every key the header, banner and footer use, for i18next's `pcgl` namespace. The Banner title no longer starts with a `banner.type.*` label, so those four keys are no longer needed.
+
 ## 0.4.0
 
 ### Minor Changes

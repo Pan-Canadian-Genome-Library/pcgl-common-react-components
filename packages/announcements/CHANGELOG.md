@@ -1,5 +1,16 @@
 # @repo/announcements
 
+## 0.2.0
+
+### Minor Changes
+
+- be84ed6: `AnnouncementBanner` and `fetchLatestAnnouncement` take a single `repoUrl` (the repository's GitHub issues API endpoint, e.g. `https://api.github.com/repos/<owner>/<repo>/issues`) in place of `owner` and `repo`. The `label` option and the `defaultLabel` export are removed; the label is always `announcement`.
+
+### Patch Changes
+
+- Updated dependencies [be84ed6]
+  - @repo/ui@0.5.0
+
 ## 0.1.2
 
 ### Patch Changes
