@@ -2,7 +2,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fetchLatestAnnouncement, latestIssuesUrl } from '../fetch-latest-announcement';
 import { makeIssue } from './fixtures';
 
-const source = { owner: 'Pan-Canadian-Genome-Library', repo: 'announcements' };
+const source = {
+  repoUrl: 'https://api.github.com/repos/Pan-Canadian-Genome-Library/announcements/issues',
+};
 
 const respondWith = (body: unknown, status = 200) =>
   vi.fn().mockResolvedValue(new Response(JSON.stringify(body), { status }));

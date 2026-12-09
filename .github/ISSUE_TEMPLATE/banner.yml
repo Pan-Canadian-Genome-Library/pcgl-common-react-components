@@ -25,6 +25,17 @@ body:
     validations:
       required: true
 
+  - type: dropdown
+    id: instanceId
+    attributes:
+      label: Instance
+      description: Instance where the announcement is living.
+      options:
+        - all instances
+        - instance 1
+        - instance 2
+        - instance 3
+
   - type: textarea
     id: description
     attributes:

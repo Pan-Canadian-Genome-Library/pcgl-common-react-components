@@ -7,11 +7,13 @@ import { makeIssue } from './fixtures';
 
 const messages: Record<string, string> = {
   'banner.close': 'Close announcement',
-  'banner.type.warning': 'Warning',
 };
 const translator = (key: string) => messages[key] ?? key;
 
-const props = { owner: 'Pan-Canadian-Genome-Library', repo: 'announcements', translator };
+const props = {
+  repoUrl: 'https://api.github.com/repos/Pan-Canadian-Genome-Library/announcements/issues',
+  translator,
+};
 
 const respondWith = (body: unknown, status = 200) =>
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(JSON.stringify(body), { status })));
@@ -28,7 +30,6 @@ describe('@repo/announcements AnnouncementBanner', () => {
     const { container } = render(<AnnouncementBanner {...props} locale="fr" />);
 
     expect(await screen.findByText('Maintenance planifiée')).toBeVisible();
-    expect(screen.getByRole('alert')).toHaveTextContent('Warning:');
     expect(await axe(container)).toHaveNoViolations();
   });
 

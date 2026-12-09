@@ -1,0 +1,79 @@
+import { ArgTypes, Meta } from '@storybook/addon-docs/blocks';
+import * as TranslationStories from './Translations.stories';
+
+<Meta of={TranslationStories} />
+
+# Translations
+
+PCGL components never hold their own text. Each one takes a `translator: (key: string) => string` prop and calls it with the keys below. `@repo/ui` ships the English and French text for every key, so upgrading the package brings new keys and corrected text with it.
+
+In each table, **Name** is the key, **Description** is the English text and **Default** is the French text.
+
+## Header
+
+<ArgTypes of={TranslationStories} include={/^header\./} />
+
+## Banner
+
+Used by `Banner` and `AnnouncementBanner`.
+
+<ArgTypes of={TranslationStories} include={/^banner\./} />
+
+## Footer
+
+<ArgTypes of={TranslationStories} include={/^footer\./} />
+
+# Examples
+The following snippets show one way to configure i18n in the client app.
+
+## Set up i18next
+
+Load the text into its own `pcgl` namespace once, where you create your i18next instance:
+
+```ts
+import i18n from 'i18next';
+import { initReactI18next } from 'react-i18next';
+import { pcgl } from '@repo/ui/translations';
+
+i18n.use(initReactI18next).init({
+  /* your own options and resources */
+});
+
+i18n.addResourceBundle('en', 'pcgl', pcgl.en);
+i18n.addResourceBundle('fr', 'pcgl', pcgl.fr);
+```
+
+Then pass `t` from that namespace to the components:
+
+```tsx
+import { useTranslation } from 'react-i18next';
+import { Header } from '@repo/ui/header';
+
+export const AppHeader = () => {
+  const { t } = useTranslation('pcgl');
+  return <Header translator={t} logo={<Logo />} />;
+};
+```
+
+## Override or add text
+
+Add a bundle after ours with `deep` and `overwrite` set to `true`. Only the keys you list change; every other key keeps our text.
+
+```ts
+i18n.addResourceBundle(
+  'en',
+  'pcgl',
+  { header: { home: 'Bento home' }, footer: { bento: { label: 'Bento docs' } } },
+  true,
+  true,
+);
+```
+
+## Typed i18next keys
+
+If your app declares its resources in i18next's `CustomTypeOptions`, `t` only accepts known keys, and TypeScript may refuse to pass it where a component expects `(key: string) => string`. Wrap it when that happens:
+
+```tsx
+const { t } = useTranslation('pcgl');
+<Header translator={(key: string) => t(key as never)} logo={<Logo />} />;
+```
