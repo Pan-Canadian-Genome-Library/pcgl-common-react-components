@@ -265,21 +265,7 @@ const themeKeys: (keyof Theme)[] = [
   'colorLinkActive',
 ];
 
-const footerMessages: Record<string, string> = {
-  'footer.meta.fundingTitle': 'Acknowledgement of funding',
-  'footer.meta.logoText': 'Pan-Canadian Genome Library logo',
-  'footer.meta.cihrLogoText': 'Canadian Institutes of Health Research',
-  'footer.meta.cihrUrl': 'https://cihr-irsc.gc.ca/e/193.html',
-  'footer.meta.cihrSupport':
-    'PCGL is supported by the Canadian Institutes of Health Research (CIHR).',
-  'footer.section.about': 'About PCGL',
-  'footer.label.pcglWebsite': 'PCGL Website',
-  'footer.href.pcglWebsite': 'https://genomelibrary.ca',
-};
-
 const footerItems = [{ title: 'about', items: [{ label: 'pcglWebsite', href: 'pcglWebsite' }] }];
-
-const translate = (messages: Record<string, string>) => (key: string) => messages[key] ?? key;
 
 export const ThemePreview = ({ name }: { name: ThemeName }) => {
   const theme = themes[name];
@@ -337,7 +323,7 @@ export const ThemePreview = ({ name }: { name: ThemeName }) => {
         />
         <FooterContainer
           brand={theme.colorPrimary}
-          translator={translate(footerMessages)}
+          translator={createTranslator(pcgl.en)}
           footerItems={footerItems}
         />
       </div>

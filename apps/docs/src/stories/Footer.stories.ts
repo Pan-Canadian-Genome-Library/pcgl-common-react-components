@@ -1,5 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { FooterContainer, type FooterProps } from '@repo/ui/footer';
+import { pcgl } from '@repo/ui/translations';
+import { themes } from '@repo/ui/tokens';
+import { createTranslator } from '@repo/translator';
+
+const translator = createTranslator(pcgl.en);
 
 const meta = {
   title: 'PCGL/Footer',
@@ -21,7 +26,7 @@ type Story = StoryObj<typeof meta>;
 export const Primary: Story = {
   args: {
     brand: '#929497',
-    translator: (s) => s,
+    translator,
     ContextualBand: undefined,
     PortalBand: undefined,
     footerItems: undefined,
@@ -30,43 +35,7 @@ export const Primary: Story = {
 
 export const PCGLResearchPortal: Story = {
   args: {
-    translator: (s: string) => {
-      const labels = {
-        footer: {
-          meta: {
-            fundingTitle: 'Acknowledgement of funding',
-            logoText: 'Pan-Canadian Genome Library logo',
-            cihrLogoText: 'Canadian Institutes of Health Research',
-            cihrUrl: 'https://cihr-irsc.gc.ca/e/193.html',
-            cihrSupport: 'PCGL is supported by the Canadian Institutes of Health Research (CIHR).',
-          },
-          section: {
-            about: 'About PCGL',
-            resources: 'Resources & Documentation',
-            connect: 'Connect with us',
-          },
-          label: {
-            pcglWebsite: 'PCGL Website',
-            publicationPolicy: 'Publication Policy',
-            helpGuides: 'Help Guides',
-            contact: 'Contact Us',
-            subscribe: 'Subscribe to our mailing list',
-            linkedin: 'LinkedIn',
-          },
-          href: {
-            pcglWebsite: 'https://genomelibrary.ca',
-            publicationPolicy:
-              'https://pan-canadian-genome-library.github.io/researcher/publications-policies',
-            helpGuides: 'https://pan-canadian-genome-library.github.io/researcher/docs',
-            contact: 'https://genomelibrary.ca/contact-us',
-            subscribe: 'https://genomelibrary.ca/subscribe',
-            linkedin: 'https://www.linkedin.com/company/genome-library',
-          },
-        },
-      };
-      const value = s.split('.').reduce((obj: any, key) => obj?.[key], labels);
-      return value;
-    },
+    translator,
     footerItems: [
       {
         title: 'about',
@@ -85,5 +54,12 @@ export const PCGLResearchPortal: Story = {
         ],
       },
     ],
+  },
+};
+
+export const DacoPortal: Story = {
+  args: {
+    brand: themes.daco.colorPrimary,
+    translator,
   },
 };

@@ -1,74 +1,24 @@
 import { FooterContainer, LinkItem } from '@repo/ui/footer';
+import { pcgl } from '@repo/ui/translations';
+import { createTranslator } from '@repo/translator';
 
-// Placeholder until the real footer content is available.
-const footerItems = [
-  {
-    title: 'about',
-    items: [
-      { label: 'pcglWebsite', href: 'pcglWebsite' },
-      { label: 'publicationPolicy', href: 'publicationPolicy' },
-      { label: 'helpGuides', href: 'helpGuides' },
-    ],
-  },
-  {
-    title: 'connect',
-    items: [
-      { label: 'contact', href: 'contact' },
-      { label: 'subscribe', href: 'subscribe' },
-      { label: 'linkedin', href: 'linkedin' },
-    ],
-  },
-];
-const t = (s: string) => {
-  const labels = {
-    footer: {
-      bento: {
-        c3g_copyright: '© C3G Copyright',
-        powered_by: 'The PCGL research portal is powered by',
-        copyright: '©',
-        bento: 'the Bento platform',
-        terms_of_use: 'Terms of Use',
-        licensed_under: 'Bento is licensed under the',
-        source_available: 'The source code is available on',
-        admin_link: 'Admin',
-      },
-      meta: {
-        fundingTitle: 'Acknowledgement of funding',
-        logoText: 'Pan-Canadian Genome Library logo',
-        cihrLogoText: 'Canadian Institutes of Health Research',
-        cihrUrl: 'https://cihr-irsc.gc.ca/e/193.html',
-        cihrSupport: 'PCGL is supported by the Canadian Institutes of Health Research (CIHR).',
-      },
-      section: {
-        about: 'About PCGL',
-        resources: 'Resources & Documentation',
-        connect: 'Connect with us',
-      },
-      label: {
-        pcglWebsite: 'PCGL Website',
-        publicationPolicy: 'Publication Policy',
-        helpGuides: 'Help Guides',
-        contact: 'Contact Us',
-        subscribe: 'Subscribe to our mailing list',
-        linkedin: 'LinkedIn',
-      },
-      href: {
-        pcglWebsite: 'https://genomelibrary.ca',
-        publicationPolicy:
-          'https://pan-canadian-genome-library.github.io/researcher/publications-policies',
-        helpGuides: 'https://pan-canadian-genome-library.github.io/researcher/docs',
-        contact: 'https://genomelibrary.ca/contact-us',
-        subscribe: 'https://genomelibrary.ca/subscribe',
-        linkedin: 'https://www.linkedin.com/company/genome-library',
-      },
+const t = createTranslator({
+  ...pcgl.en,
+  footer: {
+    ...pcgl.en.footer,
+    bento: {
+      powered_by: 'The PCGL research portal is powered by',
+      bento: 'the Bento platform',
+      terms_of_use: 'Terms of Use',
+      licensed_under: 'Bento is licensed under the',
+      source_available: 'The source code is available on',
+      c3g: 'Canadian Centre for Computational Genomics',
     },
-  };
-  const value = s.split('.').reduce((obj: any, key) => obj?.[key], labels);
-  return value;
-};
+  },
+});
 
 export const Footer = () => {
-  return <FooterContainer translator={t} PortalBand={<BentoBand />} footerItems={footerItems} />;
+  return <FooterContainer translator={t} PortalBand={<BentoBand />} />;
 };
 
 const BentoBand = () => {
@@ -91,7 +41,7 @@ const BentoBand = () => {
           <LinkItem href="/public/terms.html">{t('footer.bento.terms_of_use')}</LinkItem>
         </li>
         <li>
-          <LinkItem href="https://computationalgenomics.ca" aria-label={t('footer.c3g')}>
+          <LinkItem href="https://computationalgenomics.ca" aria-label={t('footer.bento.c3g')}>
             C3G
           </LinkItem>
         </li>

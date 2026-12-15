@@ -2,6 +2,8 @@ import '@testing-library/jest-dom/vitest';
 import { render, screen } from '@testing-library/react';
 import { describe, it, expect } from 'vitest';
 import { createRef } from 'react';
+import { createTranslator } from '@repo/translator';
+import { pcgl } from '../../translations';
 import { FooterContainer } from '../footer';
 
 describe('FooterContainer', () => {
@@ -33,7 +35,20 @@ describe('FooterContainer', () => {
   });
 
   it('handles external vs internal links correctly', () => {
-    render(<FooterContainer translator={mockTranslator} />);
+    render(
+      <FooterContainer
+        translator={mockTranslator}
+        footerItems={[
+          {
+            title: 'about',
+            items: [
+              { label: 'dacoPlatform', href: 'dacoPlatform' },
+              { label: 'researchPlatform', href: 'researchPlatform' },
+            ],
+          },
+        ]}
+      />,
+    );
 
     const externalLink = screen.getByRole('link', { name: 'DACO Platform' });
     expect(externalLink).toHaveAttribute('href', 'https://example.com/daco');
@@ -44,6 +59,15 @@ describe('FooterContainer', () => {
     expect(internalLink).toHaveAttribute('href', '/rportal');
     expect(internalLink).not.toHaveAttribute('target');
     expect(internalLink).not.toHaveAttribute('rel');
+  });
+
+  it.each(Object.entries(pcgl))('renders the default footer with the %s bundle', (_, bundle) => {
+    render(<FooterContainer translator={createTranslator(bundle)} />);
+
+    expect(screen.getByRole('link', { name: bundle.footer.meta.cihrLogoText })).toHaveAttribute(
+      'href',
+      bundle.footer.meta.cihrUrl,
+    );
   });
 
   it('links the CIHR logo and gives it alt text', () => {

@@ -69,6 +69,49 @@ i18n.addResourceBundle(
 );
 ```
 
+## Add a footer link
+
+The default footer leaves out links whose URLs aren't defined yet: `termsConditions`, `dataSubmissionSystem`, `dacoPlatform` and `researchPlatform`. Our bundle has no text for them either. An app that needs one now adds its text, then passes its own `footerItems`, because adding text alone doesn't make a link appear:
+
+```tsx
+i18n.addResourceBundle(
+  'en',
+  'pcgl',
+  {
+    footer: {
+      label: { termsConditions: 'Terms and Conditions' },
+      href: { termsConditions: 'https://example.com/terms' },
+    },
+  },
+  true,
+  true,
+);
+
+const footerItems: FooterNavItems[] = [
+  {
+    title: 'about',
+    items: [
+      { label: 'pcglWebsite', href: 'pcglWebsite' },
+      { label: 'publicationPolicy', href: 'publicationPolicy' },
+      { label: 'helpGuides', href: 'helpGuides' },
+      { label: 'termsConditions', href: 'termsConditions' },
+    ],
+  },
+  {
+    title: 'connect',
+    items: [
+      { label: 'contact', href: 'contact' },
+      { label: 'subscribe', href: 'subscribe' },
+      { label: 'linkedin', href: 'linkedin' },
+    ],
+  },
+];
+
+<FooterContainer translator={t} footerItems={footerItems} />;
+```
+
+To remove the link again, drop the item from `footerItems`. When a link is defined for every portal, it ships in the default footer in a `@repo/ui` release.
+
 ## Typed i18next keys
 
 If your app declares its resources in i18next's `CustomTypeOptions`, `t` only accepts known keys, and TypeScript may refuse to pass it where a component expects `(key: string) => string`. Wrap it when that happens:

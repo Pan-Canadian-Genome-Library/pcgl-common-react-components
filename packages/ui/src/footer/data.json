@@ -3,17 +3,8 @@
     "title": "about",
     "items": [
       { "label": "pcglWebsite", "href": "pcglWebsite" },
-      { "label": "termsConditions", "href": "termsConditions" },
-      { "label": "publicationPolicy", "href": "publicationPolicy" }
-    ]
-  },
-  {
-    "title": "resources",
-    "items": [
-      { "label": "helpGuides", "href": "helpGuides" },
-      { "label": "dataSubmissionSystem", "href": "dataSubmissionSystem" },
-      { "label": "dacoPlatform", "href": "dacoPlatform" },
-      { "label": "researchPlatform", "href": "researchPlatform" }
+      { "label": "publicationPolicy", "href": "publicationPolicy" },
+      { "label": "helpGuides", "href": "helpGuides" }
     ]
   },
   {

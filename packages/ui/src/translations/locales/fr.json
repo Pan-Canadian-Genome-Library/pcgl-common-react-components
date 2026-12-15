@@ -20,13 +20,12 @@
   "footer": {
     "meta": {
       "fundingTitle": "Reconnaissance du financement",
-      "logoText": "Logo de la Bibliothèque génomique pancanadienne",
-      "cihrLogoText": "Logo des Instituts de recherche en santé du Canada",
-      "cihrSupport": "La BGPC est soutenu par les Instituts de recherche en santé du Canada (IRSC)."
+      "cihrLogoText": "Instituts de recherche en santé du Canada",
+      "cihrUrl": "https://cihr-irsc.gc.ca/f/193.html",
+      "cihrSupport": "La BGPC est soutenue par les Instituts de recherche en santé du Canada (IRSC)."
     },
     "section": {
       "about": "À propos de la BGPC",
-      "resources": "Ressources et documentation",
       "connect": "Restez en contact"
     },
     "label": {
