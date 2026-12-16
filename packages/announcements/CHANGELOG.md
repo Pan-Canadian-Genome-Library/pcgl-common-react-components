@@ -1,5 +1,12 @@
 # @repo/announcements
 
+## 0.2.1
+
+### Patch Changes
+
+- Updated dependencies [b6c663d]
+  - @repo/ui@0.6.0
+
 ## 0.2.0
 
 ### Minor Changes
