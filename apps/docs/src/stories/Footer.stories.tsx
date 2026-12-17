@@ -137,7 +137,7 @@ const customFooterStory = (locale: keyof typeof pcgl): CustomFooterStory => ({
 /**
  * The Resources section links come from `STORYBOOK_SUBMISSION_SYSTEM` and
  * `STORYBOOK_DACO_PLATFORM`
- * 
+ *
  * They fall back to `https://submission.genomelibrary.ca`
  * and `https://daco.submission.genomelibrary.ca`.
  *
