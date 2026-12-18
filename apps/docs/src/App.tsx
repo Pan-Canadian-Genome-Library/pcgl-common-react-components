@@ -2,17 +2,15 @@ import Footer from './components/Footer';
 import heroImg from './assets/hero.png';
 import reactLogo from './assets/react.svg';
 import viteLogo from './assets/vite.svg';
-import { AnnouncementBanner } from '@repo/announcements';
+import { HeaderContainer } from './components/Header';
 import './App.css';
 
 function App() {
   return (
     <>
-      <AnnouncementBanner
-        locale="en"
-        translator={(s: string) => s}
-        repoUrl="https://api.github.com/repos/Pan-Canadian-Genome-Library/pcgl-common-react-components/issues"
-      />
+      <section id="header">
+        <HeaderContainer />
+      </section>
       <section id="center">
         <div className="hero">
           <img src={heroImg} className="base" width="170" height="179" alt="" />
