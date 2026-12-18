@@ -29,8 +29,8 @@ const BentoBand = () => {
         <LinkItem href="https://bento-platform.github.io">
           <img
             src="https://bento-platform.github.io/images/bento-icon.png"
-            width={288}
-            height={68}
+            width={38}
+            height={38}
             className="bento-logo"
             alt={t('footer.bento.bento')}
           />
